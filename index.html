@@ -1,0 +1,674 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Hong Lab</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Hong Lab: nanomagnetics and spintronics at Hubei University of Technology and UC Berkeley.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600;112,800&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: sticky top nav + hash-routed sections; hero pairs the thesis with a drawn MOKE hysteresis loop. */
+:root{
+  --bg:#f6f8fb; --surface:#ffffff; --ink:#111a28; --muted:#566377; --line:#d9e0ea;
+  --accent:#1d5a8c; --accent-soft:#e3edf7; --copper:#b0602c; --ph:#1a5fd6;
+  --display:"Archivo","Helvetica Neue",Arial,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --maxw:1120px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0d131c; --surface:#141c28; --ink:#e7edf5; --muted:#9aa8bb; --line:#263244;
+  --accent:#7db4e6; --accent-soft:#18283b; --copper:#e0955e; --ph:#79aaff; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0d131c; --surface:#141c28; --ink:#e7edf5; --muted:#9aa8bb; --line:#263244;
+  --accent:#7db4e6; --accent-soft:#18283b; --copper:#e0955e; --ph:#79aaff; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16.5px;line-height:1.6}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
+a{color:var(--accent)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);font-stretch:112%;line-height:1.12;text-wrap:balance;margin:0}
+h1{font-size:clamp(2.1rem,5vw,3.5rem);font-weight:800;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.2vw,2.3rem);font-weight:800}
+h3{font-size:1.15rem;font-weight:600}
+p{margin:0}
+.wrap{max-width:var(--maxw);margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.eyebrow{font-family:var(--mono);font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:var(--copper)}
+.lede{font-size:1.15rem;color:var(--muted);max-width:62ch}
+.prose{max-width:66ch;display:grid;gap:1rem}
+.ph{color:var(--ph);font-weight:500}
+.ph::before{content:"["}.ph::after{content:"]"}
+
+/* nav */
+header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--surface);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:.7rem;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;color:var(--ink)}
+.brand b{font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.25rem}
+.brand small{font-family:var(--mono);font-size:.72rem;color:var(--muted);letter-spacing:.06em}
+nav ul{display:flex;flex-wrap:wrap;gap:.2rem;list-style:none;margin:0;padding:0}
+nav a{display:block;padding:.4rem .7rem;text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem;border-radius:4px}
+nav a:hover{color:var(--ink);background:var(--accent-soft)}
+nav a[aria-current="page"]{color:var(--accent);background:var(--accent-soft)}
+
+section.view{padding-block:3.2rem 4rem}
+section.view[hidden]{display:none!important}
+.stack{display:grid;gap:2.5rem}
+.head{display:grid;gap:.8rem}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.15fr .85fr;gap:3rem;align-items:center}
+.hero>*{min-width:0}
+.hero .text{display:grid;gap:1.2rem}
+.affil{font-family:var(--mono);font-size:.85rem;color:var(--muted);line-height:1.7}
+.cta{display:flex;flex-wrap:wrap;gap:.7rem}
+.btn{display:inline-block;padding:.65rem 1.1rem;border-radius:4px;font-weight:600;text-decoration:none;border:1px solid var(--accent)}
+.btn.primary{background:var(--accent);color:var(--surface)}
+.btn.ghost{color:var(--accent)}
+.loop{background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1rem}
+.loop svg{display:block;width:100%;height:auto}
+.loop figcaption{font-family:var(--mono);font-size:.75rem;color:var(--muted);margin-top:.5rem}
+.loop .curve{fill:none;stroke:var(--accent);stroke-width:2.4;stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.4s ease-out .3s forwards}
+.loop .axis{stroke:var(--muted);stroke-width:1;fill:none}
+.loop .grid{stroke:var(--line);stroke-width:1}
+.loop text{fill:var(--muted);font-family:var(--mono);font-size:11px}
+.loop .pt{fill:var(--copper)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (prefers-reduced-motion:reduce){.loop .curve{animation:none;stroke-dashoffset:0}}
+
+.stats{display:grid;grid-template-columns:repeat(4,1fr);border-block:1px solid var(--line)}
+.stats div{padding:1.2rem 1rem;display:grid;gap:.1rem}
+.stats div+div{border-left:1px solid var(--line)}
+.stats b{font-family:var(--display);font-stretch:112%;font-size:2rem;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums}
+.stats span{color:var(--muted);font-size:.92rem}
+
+.thrusts{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+.thrusts a{display:grid;gap:.4rem;padding:1.4rem 1.4rem 1.4rem 0;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}
+.thrusts a:nth-child(2n){padding-left:1.4rem;border-left:1px solid var(--line)}
+.thrusts a:hover h3{color:var(--accent)}
+.thrusts p{color:var(--muted)}
+.tag{font-family:var(--mono);font-size:.75rem;color:var(--copper)}
+
+.news{display:grid;grid-template-columns:1fr 1.1fr;gap:2rem;align-items:center;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:1.2rem}
+.news>*{min-width:0}
+.news img{width:100%;border-radius:4px;display:block}
+.news-txt{display:grid;gap:.6rem}
+.news-txt p{color:var(--muted)}
+.news.solo{grid-template-columns:1fr}
+.news-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:.6rem}
+.news-gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
+@media (max-width:860px){.news{grid-template-columns:1fr}.news-gallery{grid-template-columns:1fr}}
+.photo-band{display:grid;grid-template-columns:2fr 1fr 1fr;gap:.6rem}
+.photo-band img{width:100%;height:240px;object-fit:cover;border-radius:4px;display:block}
+
+/* research */
+.area{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem;padding-block:2.2rem;border-top:1px solid var(--line);align-items:start}
+.area>*{min-width:0}
+.area .txt{display:grid;gap:.9rem}
+.area ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem}
+.area figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:.8rem}
+.area figure img{display:block;width:100%;background:#fff;border-radius:3px}
+.area figcaption{font-size:.85rem;color:var(--muted);margin-top:.5rem}
+.figs{display:grid;gap:1rem}
+.area.solo{grid-template-columns:1fr}
+.area.solo .txt{max-width:66ch}
+.refs{font-size:.88rem;color:var(--muted);font-style:italic}
+.methods{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.methods>div{display:grid;gap:.4rem;align-content:start;padding-top:1rem;border-top:3px solid var(--accent)}
+.methods p{color:var(--muted)}
+
+/* people */
+.pi{display:grid;grid-template-columns:220px 1fr;gap:2rem;align-items:start}
+.pi>*{min-width:0}
+.portrait{aspect-ratio:4/5;max-width:100%;border:1.5px dashed var(--ph);border-radius:6px;display:grid;place-items:center;text-align:center;padding:1rem;color:var(--ph);font-size:.9rem;background:var(--surface)}
+.pi-photo{width:100%;max-width:260px;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;border-radius:6px;display:block}
+.timeline{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1.2rem;font-size:.95rem}
+.timeline dt{font-family:var(--mono);color:var(--copper);font-variant-numeric:tabular-nums;white-space:nowrap}
+.timeline dd{margin:0}
+.members{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+.member{display:flex;align-items:center;gap:.8rem;font-size:.92rem}
+.member .who{display:grid;gap:.1rem;min-width:0}
+.avatar{flex:none;width:64px;height:64px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);font-family:var(--display);font-stretch:112%;font-weight:800;font-size:1.25rem;letter-spacing:.02em}
+.members.compact .avatar{width:48px;height:48px;font-size:1rem}
+.member b{font-weight:600}
+.member span{color:var(--muted)}
+.cols2{display:grid;grid-template-columns:1fr 1fr;gap:2rem}
+.cols2>*{min-width:0}
+.cols2 ul{margin:0;padding-left:1.1rem;display:grid;gap:.35rem}
+
+/* facilities */
+.equip{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem}
+.equip figure{margin:0;display:grid;gap:.6rem;align-content:start}
+.equip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:4px;display:block}
+.equip figcaption{display:grid;gap:.2rem}
+.equip figcaption span{color:var(--muted);font-size:.92rem}
+.spec{font-family:var(--mono);font-size:.78rem;color:var(--copper)}
+.inv{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem 2rem}
+.inv>div{display:grid;gap:.4rem;align-content:start}
+.inv h3{font-size:.95rem;font-family:var(--mono);font-stretch:100%;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--copper)}
+.inv ul{list-style:none;margin:0;padding:0;font-size:.93rem;display:grid;gap:.15rem}
+.shared{display:flex;flex-wrap:wrap;gap:.5rem}
+.chip{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:.35rem .85rem;font-size:.9rem}
+
+/* publications */
+.pubs{list-style:none;margin:0;padding:0;display:grid;border-top:1px solid var(--line)}
+.pubs li{display:grid;grid-template-columns:4.5rem 1fr;gap:1rem;padding:1rem 0;border-bottom:1px solid var(--line)}
+.pubs .yr{font-family:var(--mono);color:var(--copper);font-variant-numeric:tabular-nums}
+.pubs i{color:var(--muted)}
+.note{background:var(--accent-soft);border-radius:6px;padding:1rem 1.2rem;font-size:.95rem}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(2,1fr);gap:2rem}
+.contact>div{display:grid;gap:.5rem;align-content:start;padding:1.4rem;background:var(--surface);border:1px solid var(--line);border-radius:6px}
+.contact address{font-style:normal;color:var(--muted)}
+
+footer{border-top:1px solid var(--line);background:var(--surface)}
+footer .wrap{padding-block:1.6rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;color:var(--muted);font-size:.88rem}
+
+@media (max-width:860px){
+  .hero,.area,.pi,.cols2,.contact{grid-template-columns:1fr}
+  .equip,.inv,.methods{grid-template-columns:1fr 1fr}
+  .members{grid-template-columns:repeat(2,1fr)}
+  .stats{grid-template-columns:1fr 1fr}
+  .stats div:nth-child(3){border-left:0}
+  .stats div:nth-child(n+3){border-top:1px solid var(--line)}
+  .photo-band{grid-template-columns:1fr 1fr}
+  .photo-band img:first-child{grid-column:1/-1}
+  .pi .portrait{max-width:220px}
+}
+@media (max-width:560px){
+  .thrusts{grid-template-columns:1fr}
+  .thrusts a,.thrusts a:nth-child(2n){padding:1.2rem 0;border-left:0}
+  .equip,.inv,.methods{grid-template-columns:1fr}
+  .pubs li{grid-template-columns:1fr;gap:.2rem}
+  .photo-band img{height:180px}
+}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#home"><b>Hong Lab</b><small>NANOMAGNETICS &amp; SPINTRONICS</small></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#people">People</a></li>
+        <li><a href="#facilities">Facilities</a></li>
+        <li><a href="#news">News</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- HOME -->
+<section class="view" id="view-home" data-view="home">
+  <div class="wrap stack">
+    <div class="hero">
+      <div class="text">
+        <span class="eyebrow">Hubei University of Technology · UC Berkeley</span>
+        <h1>Magnetic devices that compute near the limits of physics</h1>
+        <p class="lede">Computing is hitting an energy wall. The Hong Lab controls magnetism with voltage, strain and light, and takes new magnetic materials from thin-film growth all the way to working memory, logic and sensing devices.</p>
+        <p class="affil">Prof. Jeongmin Hong<br>School of Science, Hubei University of Technology, Wuhan<br>Department of Physics, University of California, Berkeley</p>
+        <div class="cta">
+          <a class="btn primary" href="#research">Explore our research</a>
+          <a class="btn ghost" href="#contact">Join us</a>
+        </div>
+      </div>
+      <figure class="loop" aria-label="Sketch of a magnetic hysteresis loop as measured by MOKE">
+        <svg viewBox="0 0 360 260" role="img">
+          <g class="grid">
+            <line x1="40" y1="70" x2="340" y2="70"/><line x1="40" y1="190" x2="340" y2="190"/>
+            <line x1="115" y1="20" x2="115" y2="230"/><line x1="265" y1="20" x2="265" y2="230"/>
+          </g>
+          <line class="axis" x1="40" y1="130" x2="340" y2="130"/>
+          <line class="axis" x1="190" y1="20" x2="190" y2="230"/>
+          <path class="curve" d="M40 190 L150 190 C160 190 163 186 166 160 L170 100 C173 74 176 70 186 70 L340 70 M340 70 L230 70 C220 70 217 74 214 100 L210 160 C207 186 204 190 194 190 L40 190"/>
+          <circle class="pt" cx="168" cy="130" r="3.5"/><circle class="pt" cx="212" cy="130" r="3.5"/>
+          <text x="300" y="148">H (Oe)</text>
+          <text x="196" y="32">θ<tspan baseline-shift="sub" font-size="8">K</tspan> (mrad)</text>
+          <text x="118" y="146">−H<tspan baseline-shift="sub" font-size="8">c</tspan></text>
+          <text x="218" y="146">+H<tspan baseline-shift="sub" font-size="8">c</tspan></text>
+        </svg>
+        <figcaption>Kerr rotation vs. applied field: the square loop of a switchable magnetic bit.</figcaption>
+      </figure>
+    </div>
+
+    <div class="stats" aria-label="Lab at a glance">
+      <div><b>80+</b><span>refereed papers</span></div>
+      <div><b>10+</b><span>patents</span></div>
+      <div><b>60+</b><span>talks, many invited</span></div>
+      <div><b>2</b><span>campuses: Wuhan and Berkeley</span></div>
+    </div>
+
+    <div class="head">
+      <span class="eyebrow">News</span>
+      <h2>Latest from the lab</h2>
+    </div>
+    <article class="news">
+      <img src="img/talk-hust-star-2026.jpg" alt="Prof. Jeongmin Hong receives a plaque from host Prof. Rong Chen at the HUST Mechanical Engineering Youth STAR Academic Forum">
+      <div class="news-txt">
+        <span class="tag">November 17, 2026 · Huazhong University of Science and Technology</span>
+        <h3>Invited talk at the Mechanical Engineering Youth STAR Academic Forum</h3>
+        <p>Prof. Hong presented "The Thermodynamics and Mechanics of Information: Engineering Energy-Efficient Devices from Nanomagnets to Wearable Sensors" at the 125th forum (40th International Edition), hosted by Prof. Rong Chen at the HUST School of Mechanical Science and Engineering. The talk traced Landauer's limit on erasing a bit through nanomagnetic memory, strain-controlled magnetism and domain-wall logic to wearable sensors. He received a plaque from the forum.</p>
+        <p><a href="#news">Photos and all news →</a></p>
+      </div>
+    </article>
+    <ol class="pubs">
+      <li><span class="yr">Nov 2026</span><span><b>Prof. Jeongmin Hong elevated to IEEE Senior Member.</b> Senior Member is the highest grade IEEE members can apply for and recognizes at least ten years of significant professional practice.</span></li>
+      <li><span class="yr">Nov 2026</span><span><b>Session chair</b> at the 2026 International Forum on Integrated Circuits and Micro-Nano Devices in Wuhan.</span></li>
+      <li><span class="yr">Oct 2026</span><span><b>Farewell to Prof. Jingjing Lu</b>, who returned to Wuhan after her research stay at UC Berkeley.</span></li>
+      <li><span class="yr">Sep 2026</span><span><b>Excellent International Teacher Award</b> from Hubei University of Technology for the 2025–2026 academic year.</span></li>
+      <li><span class="yr">Aug 2026</span><span><b>Talk at TMRC 2026</b> in San Diego on a functional magnetic nanoprobe for spin writing, electrical readout and imaging.</span></li>
+      <li><span class="yr">Jul 2026</span><span><b>Invited talk at NanoKorea 2026</b> at KINTEX, Goyang, Korea.</span></li>
+      <li><span class="yr">Jun 2026</span><span><b>Invited talk at ISPSA 2026</b>, the International Symposium on the Physics of Semiconductors and Applications, in Jeju, Korea.</span></li>
+      <li><span class="yr">2026</span><span><b>Quantum Landauer erasure in magnetic tunnel junctions</b> published in <i>Nanoscale</i>.</span></li>
+    </ol>
+    <p><a href="#news">All news →</a></p>
+
+    <div class="head">
+      <span class="eyebrow">Research directions</span>
+      <h2>Four ways we push magnetism forward</h2>
+    </div>
+    <div class="thrusts">
+      <a href="#research"><span class="tag">PMN-PT · α-MnTe · CrSb · Mn₃Sn</span><h3>Voltage- and strain-controlled magnetism</h3><p>Piezoelectric strain switches altermagnets and antiferromagnets without current.</p></a>
+      <a href="#research"><span class="tag">W ≥ k<sub>B</sub>T ln 2</span><h3>Spin memory, logic and energy limits</h3><p>From Landauer's limit in a single bit to sub-7 nm probe-written magnetic bits.</p></a>
+      <a href="#research"><span class="tag">graphene · MoS₂ · 2D ferroelectrics</span><h3>2D and quantum materials</h3><p>Making atomically thin materials magnetic, and coupling them to ferroelectrics.</p></a>
+      <a href="#research"><span class="tag">neurons · touch · acoustics</span><h3>Bio-inspired and sensing devices</h3><p>Artificial neurons and wearable magnetoelectric sensors with machine learning.</p></a>
+    </div>
+
+    <div class="photo-band">
+      <img src="img/lab-uhv-mbe.jpg" alt="Ultrahigh-vacuum growth chamber and control electronics in the Hong Lab">
+      <img src="img/moke.jpg" alt="MOKE setup with electromagnet, lasers and optics">
+      <img src="img/probe-station.jpg" alt="Probe station inside an enclosure">
+    </div>
+  </div>
+</section>
+
+<!-- RESEARCH -->
+<section class="view" id="view-research" data-view="research" hidden>
+  <div class="wrap stack">
+    <div class="head">
+      <span class="eyebrow">Research</span>
+      <h1>From new magnetic materials to working devices</h1>
+      <p class="lede">We grow the films, measure how their magnetism responds to voltage, strain and light, and simulate what we cannot yet measure. The goal is memory and logic that are non-volatile, radiation-hard and compatible with CMOS.</p>
+    </div>
+
+    <div>
+      <article class="area">
+        <div class="txt">
+          <span class="tag">01 · Voltage- and strain-controlled magnetism</span>
+          <h2>Switching magnetism with an electric field</h2>
+          <p>Current-driven switching wastes most of its energy as heat. We instead use strain from piezoelectric PMN-PT substrates to control magnetic order with voltage alone. Our current focus is altermagnets, a newly recognized class of magnets with zero net moment but spin-split bands, such as α-MnTe and CrSb, along with the noncollinear antiferromagnet Mn₃Sn and FeRh.</p>
+          <ul>
+            <li>Strain-tuned ferromagnetic resonance in altermagnet/permalloy bilayers</li>
+            <li>Spin-torque FMR (ST-FMR) and magnetotransport readout</li>
+            <li>All-electric-field multiferroic domain-wall logic</li>
+          </ul>
+          <p class="refs">Nano Letters (2023); Nanoscale Advances (2026)</p>
+        </div>
+        <figure>
+          <img src="img/fmr.jpg" alt="FMR electromagnet and sample insert">
+          <figcaption>FMR and ST-FMR from 3 to 500 K, with in-situ high voltage on PMN-PT.</figcaption>
+        </figure>
+      </article>
+
+      <article class="area">
+        <div class="txt">
+          <span class="tag">02 · Spin memory, logic and energy limits</span>
+          <h2>How little energy can a bit cost?</h2>
+          <p>Erasing one bit costs at least k<sub>B</sub>T ln 2. We measured that cost directly in single nanomagnetic memory bits, using ultra-sensitive MOKE that reads magnets as small as 80 × 90 nm², and we now extend the test to quantum erasure in magnetic tunnel junctions.</p>
+          <p>We also write and read sub-7 nm magnetic bits with a spin-transfer-torque probe tip, store four magnetic states in one stacked bit, and design spin-orbit-torque MRAM and skyrmion logic.</p>
+          <p class="refs">Hong et al., Science Advances (2016); Hong et al., Appl. Phys. Lett. 114, 243101 (2019), featured in Science; npj Spintronics (2024); Nanoscale (2026)</p>
+        </div>
+        <div class="figs">
+        <figure>
+          <img src="img/fig-landauer.jpg" alt="Reset process of a nanomagnetic memory bit, with the minimum work k_B T ln 2">
+          <figcaption>The reset process of a nanomagnetic memory bit, used to test Landauer's principle.</figcaption>
+        </figure>
+        <figure>
+          <img src="img/fig-multilevel.png" alt="Probe-written magnetic bit patterns and multilevel readout">
+          <figcaption>Probe-based magnetic recording: written bit patterns and multilevel readout.</figcaption>
+        </figure>
+        </div>
+      </article>
+
+      <article class="area">
+        <div class="txt">
+          <span class="tag">03 · 2D and quantum materials</span>
+          <h2>Making atomically thin materials magnetic</h2>
+          <p>We induce and control magnetism in graphene grown on iron, make a room-temperature ferromagnetic semiconductor from photosensitive MoS₂, and engineer Janus monolayers with tunable piezoelectric and electronic properties. We also study 2D ferroelectric/magnet heterostructures and interface superconductivity in FeSe/SrTiO₃.</p>
+          <p class="refs">J. Phys. Chem. C (2019); Chem. Mater. (2020); npj Spintronics (2024); ACS Appl. Electron. Mater. (2024); Diamond Relat. Mater. (2025)</p>
+        </div>
+        <figure>
+          <img src="img/glovebox.jpg" alt="Inert-gas glovebox">
+          <figcaption>Inert-gas glovebox for handling air-sensitive 2D materials.</figcaption>
+        </figure>
+      </article>
+
+      <article class="area solo">
+        <div class="txt">
+          <span class="tag">04 · Bio-inspired and sensing devices</span>
+          <h2>Devices that learn and feel</h2>
+          <p>We build synaptic neurons from dual magnetic tunnel junctions, ultrasensitive artificial nociceptor (pain-sensing) neurons, and wearable magnetoelectric touch and acoustic sensors whose signals are decoded with machine learning.</p>
+          <p class="refs">Adv. Intell. Syst. (2020); ACS Nano (2024); ACS Nano (2025); Applied Sciences (2026)</p>
+        </div>
+      </article>
+    </div>
+
+    <div class="head">
+      <span class="eyebrow">How we work</span>
+      <h2>Grow, measure, simulate</h2>
+    </div>
+    <div class="methods">
+      <div><h3>Grow</h3><p>Molecular beam epitaxy with RHEED, magnetron sputtering, thin films on PMN-PT and oxides, and micro- and nanofabrication. We have access to the Marvell Nanofabrication Laboratory, the BNC at QB3, the Molecular Foundry and the Advanced Light Source.</p></div>
+      <div><h3>Measure</h3><p>MOKE and Kerr microscopy, FMR and ST-FMR, AFM/MFM with Kelvin-probe and conductive modes, STM, and magnetotransport from 78 to 500 K.</p></div>
+      <div><h3>Simulate</h3><p>An in-house 7-GPU cluster for micromagnetics, plus density functional theory, kinetic Monte Carlo and molecular dynamics.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PEOPLE -->
+<section class="view" id="view-people" data-view="people" hidden>
+  <div class="wrap stack">
+    <div class="head">
+      <span class="eyebrow">People</span>
+      <h1>A group that spans Wuhan and Berkeley</h1>
+    </div>
+
+    <div class="pi">
+      <img class="pi-photo" src="img/pi-hong.jpg" alt="Prof. Jeongmin Hong in the lab">
+      <div class="prose">
+        <div><h2>Prof. Jeongmin Hong</h2><p class="affil" style="margin-top:.4rem">University Distinguished Professor, School of Science, Hubei University of Technology<br>IEEE Senior Member<br>Visiting Professor, UC Berkeley: Physics (Prof. Zi Qiu), EECS (Prof. Jeffrey Bokor), Data Science (Prof. Shaofan Li)</p></div>
+        <p>Prof. Hong moved from mechanical engineering to spintronics and is known for multilevel 3D magnetic devices, controllable magnetism in 2D materials, and probe-based magnetic recording. He is a principal investigator at the Marvell Nanofabrication Laboratory (UC Berkeley) and the Molecular Foundry (Berkeley Lab), serves on the editorial boards of <i>iScience</i> (Cell Press) and <i>Scientific Reports</i>, and gave invited talks at Intermag 2023 and 2024, ISPSA 2026 and NanoKorea 2026.</p>
+        <dl class="timeline">
+          <dt>2026–</dt><dd>IEEE Senior Member</dd>
+          <dt>2026</dt><dd>Excellent International Teacher Award, Hubei University of Technology (2025–2026 academic year)</dd>
+          <dt>2022–</dt><dd>University Distinguished Professor, Hubei University of Technology</dd>
+          <dt>2017–</dt><dd>Visiting Professor, UC Berkeley</dd>
+          <dt>2017–22</dt><dd>Full Professor, Huazhong University of Science and Technology</dd>
+          <dt>2013–17</dt><dd>Postdoc and Project Scientist, UC Berkeley</dd>
+          <dt>2009–13</dt><dd>Postdoc, UC Riverside and Florida International University</dd>
+          <dt>2009</dt><dd>Ph.D., UC Riverside</dd>
+          <dt>2006</dt><dd>M.S., Rensselaer Polytechnic Institute</dd>
+        </dl>
+      </div>
+    </div>
+
+    <div class="head">
+      <h2>Faculty</h2>
+      <p class="lede">The group brings together the faculty, graduate students and Berkeley researchers below, with regular research stays at UC Berkeley.</p>
+    </div>
+    <div class="members">
+      <div class="member"><div class="avatar" aria-hidden="true">SK</div><div class="who"><b>Sanghee Kim</b><span>Professor</span><span>Biosensors</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">XS</div><div class="who"><b>Xingjuan Song</b><span>Associate Professor</span><span>Oxide-based memristors</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">PZ</div><div class="who"><b>Peng Zhang</b><span>Assistant Professor</span><span>Spin and orbital Hall effects</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">JL</div><div class="who"><b>Jingjing Lu</b><span>Assistant Professor</span><span>2D magnetism and spintronics</span></div></div>
+    </div>
+
+    <div class="head"><h2>Graduate students</h2></div>
+    <div class="members compact">
+      <div class="member"><div class="avatar" aria-hidden="true">HX</div><div class="who"><b>Huan Xu</b><span>Graduate student</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">JZ</div><div class="who"><b>Jinglong Zhen</b><span>Graduate student</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">CL</div><div class="who"><b>Chen Li</b><span>Graduate student</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">HX</div><div class="who"><b>Hu Xin</b><span>Graduate student</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">YZ</div><div class="who"><b>Yuchen Zou</b><span>Graduate student</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">CG</div><div class="who"><b>Chen Guo</b><span>Graduate student</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">DL</div><div class="who"><b>Depei Li</b><span>Graduate student</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">WY</div><div class="who"><b>Wonlong Yang</b><span>Graduate student</span></div></div>
+    </div>
+
+    <div class="head"><h2>Researchers at UC Berkeley</h2></div>
+    <div class="members compact">
+      <div class="member"><div class="avatar" aria-hidden="true">HY</div><div class="who"><b>Huai Yang</b><span>Researcher</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">SO</div><div class="who"><b>Sungmin Oh</b><span>Researcher</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">JJ</div><div class="who"><b>Jihyo Jeong</b><span>Researcher</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">VR</div><div class="who"><b>Vedanth Rajan</b><span>Researcher</span></div></div>
+      <div class="member"><div class="avatar" aria-hidden="true">ZC</div><div class="who"><b>Zitong Cheng</b><span>Researcher</span></div></div>
+    </div>
+
+    <div class="head"><h2>Alumni</h2>
+      <div class="shared"><span class="chip">Zhiyi Sun</span><span class="chip">Shuaitong He</span><span class="chip">Jinghang Weng</span><span class="chip">Chuncheng Wang</span><span class="chip">Xin Li</span><span class="chip">Chenxi Zhou</span><span class="chip">Jingsong Cui</span><span class="chip">Bao Yi</span><span class="chip">Qiang Luo</span><span class="chip">Zhen Cao</span></div>
+    </div>
+
+    <div class="cols2">
+      <div class="prose">
+        <h3>Collaborators</h3>
+        <ul>
+          <li>UC Berkeley: Zi Qiu, Mike Crommie, Jeffrey Bokor, Shaofan Li</li>
+          <li>Earlier work with Leon Chua, Frances Hellman, Chenming Hu and Junqiao Wu</li>
+          <li>Berkeley Lab: Molecular Foundry and Advanced Light Source</li>
+        </ul>
+      </div>
+      <div class="prose">
+        <h3>Teaching</h3>
+        <ul>
+          <li>Ferromagnetic Materials and Devices</li>
+          <li>Semiconductor and Quantum Electronics</li>
+        </ul>
+        <h3>Funding</h3>
+        <p>NSFC, NSF, Berkeley Lab, the U.S. Department of Energy and the Korea Research Institute of Standards and Science (KRISS), with user grants at the Advanced Light Source and the Molecular Foundry.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FACILITIES -->
+<section class="view" id="view-facilities" data-view="facilities" hidden>
+  <div class="wrap stack">
+    <div class="head">
+      <span class="eyebrow">Facilities</span>
+      <h1>From film growth to device testing</h1>
+      <p class="lede">Our labs cover the full loop: grow a film, image its domains, drive it at GHz frequencies, and model it on GPUs.</p>
+    </div>
+
+    <div class="equip">
+      <figure><img src="img/lab-uhv-mbe.jpg" alt="UHV growth chamber"><figcaption><b>Molecular beam epitaxy</b><span>Three MBE chambers for 2D materials, antiferromagnets and ferromagnets, operated with the Qiu group at UC Berkeley. A new UHV chamber is under construction.</span><span class="spec">RHEED · UHV</span></figcaption></figure>
+      <figure><img src="img/moke.jpg" alt="MOKE setup"><figcaption><b>MOKE and video-MOKE</b><span>Hysteresis loops and Kerr domain imaging with photoelastic modulation and lock-in detection.</span><span class="spec">488 nm · 671 nm · nanomagnets ≥ 80 × 90 nm²</span></figcaption></figure>
+      <figure><img src="img/fmr.jpg" alt="FMR setup"><figcaption><b>FMR and ST-FMR</b><span>Broadband ferromagnetic resonance and spin-torque FMR with in-situ PMN-PT gating.</span><span class="spec">up to 20 GHz source · 3–500 K</span></figcaption></figure>
+      <figure><img src="img/probe-station.jpg" alt="Probe station"><figcaption><b>RF probe station</b><span>Device-level transport and high-frequency measurements.</span><span class="spec">up to ~30 GHz</span></figcaption></figure>
+      <figure><img src="img/afm.jpg" alt="AFM systems"><figcaption><b>AFM, MFM and STM</b><span>Multimode scanning probe from ambient to UHV, including conductive AFM and Kelvin-probe modes.</span><span class="spec">c-AFM · KPFM · MFM</span></figcaption></figure>
+      <figure><img src="img/sputter.jpg" alt="Magnetron sputtering system"><figcaption><b>Magnetron sputtering</b><span>Metallic and oxide thin films and multilayers for spintronic stacks.</span><span class="spec">multi-target</span></figcaption></figure>
+    </div>
+
+    <div class="head">
+      <h2>Measurement electronics</h2>
+      <p class="lede">Selected instruments behind our transport, MOKE and FMR measurements.</p>
+    </div>
+    <div class="inv">
+      <div><h3>Sources and generators</h3><ul><li>Keithley 2400-LV and 2410 SourceMeters</li><li>Keysight B1500A device analyzer</li><li>Keysight N5173B EXG, 9 kHz–20 GHz</li><li>Keysight 33500B, Agilent 33220A and 33120A</li></ul></div>
+      <div><h3>Meters</h3><ul><li>Keithley 2182A nanovoltmeter</li><li>Keithley 196, 195T and 182</li></ul></div>
+      <div><h3>Lock-ins and counters</h3><ul><li>SRS SR830 and SR844 RF lock-ins</li><li>SRS SR510 lock-in</li><li>SRS SR400 photon counter, SR620 counter</li></ul></div>
+      <div><h3>Amplifiers and filters</h3><ul><li>Trek 677B and Tegam 2348 high-voltage amplifiers</li><li>HP 461A RF amplifier</li><li>SRS SR570 current preamplifier, SR640 filters</li><li>Kepco bipolar magnet supply</li></ul></div>
+      <div><h3>Optics</h3><ul><li>Toptica iBeam smart 488 nm laser</li><li>Laserglow 671 nm DPSS laser</li><li>Thorlabs PDA36A detector, Zelux camera</li><li>DataRay WinCamD beam profiler</li></ul></div>
+      <div><h3>Motion and control</h3><ul><li>Newport PM500-C motion controller</li><li>Thorlabs NanoMax 300 stage</li><li>National Instruments DAQ with LabVIEW</li></ul></div>
+    </div>
+
+    <div class="head">
+      <h2>Shared facilities and computing</h2>
+      <p class="lede">We have access to these user facilities at UC Berkeley and Lawrence Berkeley National Laboratory for nanofabrication, nanoscale characterization and synchrotron X-ray measurements. A 7-GPU workstation cluster runs our micromagnetic, DFT and kinetic Monte Carlo work.</p>
+    </div>
+    <div class="shared">
+      <span class="chip">Marvell Nanofabrication Laboratory, UC Berkeley</span>
+      <span class="chip">Biomolecular Nanotechnology Center (BNC), QB3, UC Berkeley</span>
+      <span class="chip">Advanced Light Source, Berkeley Lab</span>
+      <span class="chip">Molecular Foundry, Berkeley Lab</span>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section class="view" id="view-news" data-view="news" hidden>
+  <div class="wrap stack">
+    <div class="head">
+      <span class="eyebrow">News</span>
+      <h1>News from the Hong Lab</h1>
+      <p class="lede">Honors, new papers, talks and lab updates from Wuhan and Berkeley.</p>
+    </div>
+    <article class="news solo">
+      <div class="news-txt">
+        <span class="tag">November 17, 2026 · Huazhong University of Science and Technology</span>
+        <h3>Invited talk at the Mechanical Engineering Youth STAR Academic Forum</h3>
+        <p>Prof. Hong presented "The Thermodynamics and Mechanics of Information: Engineering Energy-Efficient Devices from Nanomagnets to Wearable Sensors" at the 125th forum (40th International Edition), hosted by Prof. Rong Chen at the HUST School of Mechanical Science and Engineering. The talk traced Landauer's limit on erasing a bit through nanomagnetic memory, strain-controlled magnetism and domain-wall logic to wearable sensors. He received a plaque from the forum.</p>
+      </div>
+    </article>
+    <div class="news-gallery">
+      <img src="img/talk-hust-star-2026-podium.jpg" alt="Prof. Hong presenting the seminar at the HUST School of Mechanical Science and Engineering">
+      <img src="img/talk-hust-star-2026.jpg" alt="Prof. Hong receiving a plaque from Prof. Rong Chen">
+      <img src="img/talk-hust-star-2026-banner.jpg" alt="Prof. Hong and Prof. Rong Chen beside the STAR Academic Forum banner">
+      <img src="img/talk-hust-star-2026-campus.jpg" alt="Prof. Hong and Prof. Rong Chen on the HUST campus">
+    </div>
+
+    <article class="news">
+      <img src="img/forum-ic-wuhan-2026-plenary.jpg" alt="Plenary lecture by Prof. Hiroaki Yoda at the 2026 International Forum on Integrated Circuits and Micro-Nano Devices in Wuhan">
+      <div class="news-txt">
+        <span class="tag">November 13–15, 2026 · Wuhan, China</span>
+        <h3>Session chair at the 2026 International Forum on Integrated Circuits and Micro-Nano Devices</h3>
+        <p>Prof. Jeongmin Hong served as a session chair at the forum, held in Wuhan with Hubei University of Technology among the organizers. The program included a plenary lecture by Prof. Hiroaki Yoda, "The Evolution of MRAM Technology: From STT-Writing to SOT-Writing and Beyond with Enhanced Write Efficiency."</p>
+      </div>
+    </article>
+    <div class="news-gallery">
+      <img src="img/forum-ic-wuhan-2026-dinner1.jpg" alt="Forum speakers and organizers at dinner in Wuhan">
+      <img src="img/forum-ic-wuhan-2026-dinner2.jpg" alt="Forum dinner in Wuhan">
+    </div>
+
+    <ol class="pubs">
+      <li><span class="yr">Nov 2026</span><span><b>Prof. Jeongmin Hong elevated to IEEE Senior Member.</b> Senior Member is the highest grade IEEE members can apply for and recognizes at least ten years of significant professional practice.</span></li>
+    </ol>
+
+    <article class="news">
+      <img src="img/farewell-lu-2026.jpg" alt="Hong Lab members in the UC Berkeley lab, giving a thumbs-up to say goodbye to Prof. Jingjing Lu">
+      <div class="news-txt">
+        <span class="tag">October 28, 2026 · UC Berkeley</span>
+        <h3>Farewell to Prof. Jingjing Lu</h3>
+        <p>Prof. Jingjing Lu returned to Wuhan after a research stay with the group at UC Berkeley. Lab members gathered in the Birge Hall lab to thank her and wish her well. She continues her work on 2D magnetism and spintronics with the Hong Lab at HBUT.</p>
+      </div>
+    </article>
+
+    <article class="news solo">
+      <div class="news-txt">
+        <span class="tag">September 2026 · Hubei University of Technology</span>
+        <h3>Excellent International Teacher Award</h3>
+        <p>Hubei University of Technology named Prof. Jeongmin Hong an Excellent International Teacher (优秀外籍教师) for the 2025–2026 academic year, recognizing his teaching and mentoring of students at HBUT. The award was presented at the university's 2026 Teachers' Day ceremony.</p>
+      </div>
+    </article>
+    <div class="news-gallery">
+      <img src="img/award-hbut-2026-ceremony.jpg" alt="HBUT 2026 Teachers' Day ceremony honoring the 2025-2026 Excellent International Teachers">
+      <img src="img/award-hbut-excellent-teacher-2026.jpg" alt="Hubei University of Technology Certificate of Honor naming Hong Jeongmin Excellent International Teacher for 2025-2026">
+    </div>
+
+    <article class="news">
+      <img src="img/talk-tmrc-2026-title.jpg" alt="Prof. Jeongmin Hong at the podium beside his TMRC 2026 title slide, August 4, 2026, San Diego">
+      <div class="news-txt">
+        <span class="tag">August 4, 2026 · San Diego, California</span>
+        <h3>Talk at TMRC 2026, the IEEE Magnetic Recording Conference</h3>
+        <p>Prof. Hong presented "A Functional Magnetic Nanoprobe Integrating Spin Writing, Electrical Readout, and Magnetic Imaging," showing how a single probe can write a magnetic bit, read it electrically and image it. The conference banquet was held at the UC San Diego International House.</p>
+      </div>
+    </article>
+    <div class="news-gallery">
+      <img src="img/talk-tmrc-2026-slide.jpg" alt="Prof. Hong presenting single-domain switching results at TMRC 2026">
+      <img src="img/talk-tmrc-2026-banquet-yuan.jpg" alt="Prof. Hong with Samuel Yuan of Western Digital at the TMRC 2026 banquet">
+      <img src="img/talk-tmrc-2026-ihouse.jpg" alt="Remarks at the TMRC 2026 banquet, UC San Diego International House">
+      <img src="img/talk-tmrc-2026-banquet.jpg" alt="Attendees at the TMRC 2026 banquet">
+    </div>
+
+    <ol class="pubs">
+      <li><span class="yr">Jul 2026</span><span><b>Invited talk at NanoKorea 2026</b>, the international nanotechnology symposium and exhibition at KINTEX, Goyang, Korea, which opened July 8, 2026.</span></li>
+    </ol>
+
+    <article class="news">
+      <img src="img/talk-ispsa-2026-chair.jpg" alt="Prof. Jeongmin Hong with ISPSA 2026 General Chair Prof. Mun Seok Jeong of Hanyang University and a colleague">
+      <div class="news-txt">
+        <span class="tag">June 28 – July 2, 2026 · Jeju, Korea</span>
+        <h3>Invited talk at ISPSA 2026</h3>
+        <p>Prof. Hong was an invited speaker at the 22nd International Symposium on the Physics of Semiconductors and Applications (ISPSA 2026). He presented "Reconfigurable Magnetoresistance via Helical Spin Textures in a Two-Dimensional Antiferromagnetic Semiconductor" in satellite session SS07, The Present and Future of Semiconductor Engineering: Semiconductors for Extreme Environments. The photo shows him with General Chair Prof. Mun Seok Jeong of Hanyang University.</p>
+      </div>
+    </article>
+    <div class="news-gallery">
+      <img src="img/talk-ispsa-2026-jeju-wide.jpg" alt="Prof. Hong at ISPSA 2026 in Jeju">
+      <img src="img/talk-ispsa-2026-performance.jpg" alt="Jeongga vocalist Ha Yun-ju performing at ISPSA 2026">
+    </div>
+
+    <ol class="pubs">
+      <li><span class="yr">2026</span><span><b>New paper in <i>Nanoscale</i>:</b> quantum Landauer erasure using magnetic tunnel junctions, extending our single-bit energy-limit work into the quantum regime.</span></li>
+      <li><span class="yr">2025</span><span><b>New paper in <i>ACS Nano</i>:</b> X. Song et al. report ultrahigh-sensitivity, human-inspired neurons for artificial nociceptor (pain-sensing) systems.</span></li>
+      <li><span class="yr">2025</span><span><b>Probe-based magnetic recording at TMRC.</b> Our nanoelectromechanical spin-probe storage concept was presented at the IEEE Magnetic Recording Conference.</span></li>
+      <li><span class="yr">2024</span><span><b>Two papers in <i>npj Spintronics</i></b> on energy-efficient quantitative magnetization switching (X. Li et al.) and a room-temperature photosensitive ferromagnetic semiconductor using MoS₂ (J. Lu et al.), plus a wearable magnetoelectric touch device in <i>ACS Nano</i> (X. Song et al.).</span></li>
+      <li><span class="yr">2023–24</span><span><b>Invited talks at Intermag 2023 and 2024.</b></span></li>
+      <li><span class="yr">2023</span><span><b>New paper in <i>Nano Letters</i>:</b> energy-efficient, all-electric-field-controlled multiferroic domain-wall logic (X. Li et al.).</span></li>
+    </ol>
+    <p class="note">Have news to share? Lab members can send items to Prof. Hong for this page.</p>
+  </div>
+</section>
+
+<!-- PUBLICATIONS -->
+<section class="view" id="view-publications" data-view="publications" hidden>
+  <div class="wrap stack">
+    <div class="head">
+      <span class="eyebrow">Publications</span>
+      <h1>Selected papers</h1>
+      <p class="lede">80+ refereed papers. A few that define our directions are below.</p>
+    </div>
+    <ol class="pubs">
+      <li><span class="yr">2026</span><span>Quantum Landauer erasure using magnetic tunneling junctions. <i>Nanoscale</i>.</span></li>
+      <li><span class="yr">2025</span><span>X. Song et al., Ultrahigh sensitive human-inspired neurons for artificial nociceptor systems. <i>ACS Nano</i> 19, 33335.</span></li>
+      <li><span class="yr">2024</span><span>X. Song et al., Machine-learning-powered ultrahigh controllable and wearable magnetoelectric piezotronic touching device. <i>ACS Nano</i> 18, 16648.</span></li>
+      <li><span class="yr">2024</span><span>X. Li et al., An energy efficient way for quantitative magnetization switching. <i>npj Spintronics</i> 2, 34.</span></li>
+      <li><span class="yr">2024</span><span>J. Lu et al., Room temperature photosensitive ferromagnetic semiconductor using MoS₂. <i>npj Spintronics</i> 2, 7.</span></li>
+      <li><span class="yr">2023</span><span>X. Li et al., Energy efficient all-electric-field-controlled multiferroic magnetic domain-wall logic. <i>Nano Letters</i> 23, 6845.</span></li>
+      <li><span class="yr">2019</span><span>J. Hong et al., Demonstration of spin transfer torque (STT) magnetic recording. <i>Appl. Phys. Lett.</i> 114, 243101. Featured in <i>Science</i>.</span></li>
+      <li><span class="yr">2016</span><span>J. Hong et al., Experimental test of Landauer's principle in single-bit operations on nanomagnetic memory bits. <i>Science Advances</i>.</span></li>
+    </ol>
+    <p class="note">Full list: <a href="https://scholar.google.com/citations?user=68smUIMAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> · <a href="https://orcid.org/0000-0002-8639-3620" target="_blank" rel="noopener">ORCID 0000-0002-8639-3620</a></p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="view" id="view-contact" data-view="contact" hidden>
+  <div class="wrap stack">
+    <div class="head">
+      <span class="eyebrow">Contact and openings</span>
+      <h1>We are looking for curious researchers</h1>
+      <p class="lede">We welcome PhD and master's students from physics, materials science and electrical engineering, postdocs with experience in thin-film growth, magnetic measurement, micromagnetics or DFT, and visiting researchers interested in joint projects across Wuhan and Berkeley. Students can join research visits to UC Berkeley.</p>
+    </div>
+    <div class="contact">
+      <div>
+        <span class="eyebrow">Wuhan</span>
+        <h3>Hubei University of Technology</h3>
+        <address>School of Science<br>Hubei University of Technology<br>Wuhan 430068, China</address>
+      </div>
+      <div>
+        <span class="eyebrow">Berkeley</span>
+        <h3>University of California, Berkeley</h3>
+        <address>Department of Physics<br>University of California<br>Berkeley, CA 94720, USA<br>Lab: B104 Birge Hall</address>
+      </div>
+    </div>
+    <p class="note">To apply, send a CV and a short statement of interests to <b>jehong at berkeley dot edu</b>.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Hong Lab · Hubei University of Technology and UC Berkeley</span>
+    <span>Last updated November 2026</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var views=["home","research","people","facilities","news","publications","contact"];
+  function show(){
+    var h=(location.hash||"").replace("#","");
+    if(views.indexOf(h)<0) h="home";
+    document.querySelectorAll("section.view").forEach(function(s){ s.hidden = s.dataset.view!==h; });
+    document.querySelectorAll("nav a").forEach(function(a){
+      if(a.getAttribute("href")==="#"+h) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current");
+    });
+    document.title = h==="home" ? "Hong Lab" : "Hong Lab · " + h.charAt(0).toUpperCase()+h.slice(1);
+  }
+  window.addEventListener("hashchange",function(){ show(); window.scrollTo(0,0); });
+  show();
+})();
+</script>
+</body></html>
